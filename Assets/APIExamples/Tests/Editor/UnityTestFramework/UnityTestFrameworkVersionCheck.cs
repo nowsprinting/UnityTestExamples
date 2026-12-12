@@ -78,11 +78,19 @@ namespace APIExamples.Editor.UnityTestFramework
         }
 
         [Test]
-        [UnityVersion(newerThanOrEqual: "6000.6.0f1")]
-        public async Task Unity6000_6_0f1以降_TestFrameworkはv1_8_0固定()
+        [UnityVersion(newerThanOrEqual: "6000.6.0f1", olderThan: "6000.7.0f1")]
+        public async Task Unity6000_6_0f1から6000_7_0f1まで_TestFrameworkはv1_8_0固定()
         {
             var actual = await GetTestFrameworkPackageVersionAsync();
             Assert.That(actual, Is.EqualTo("1.8.0"));
+        }
+
+        [Test]
+        [UnityVersion(newerThanOrEqual: "6000.7.0f1")]
+        public async Task Unity6000_7_0f1以降_TestFrameworkはv1_9_0固定()
+        {
+            var actual = await GetTestFrameworkPackageVersionAsync();
+            Assert.That(actual, Is.EqualTo("1.9.0"));
         }
     }
 }
