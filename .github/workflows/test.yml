@@ -48,10 +48,13 @@ jobs:
           - 6000.0.59f2 # pin test-framework v1.6.0
           - 6000.0.85f1
           - 6000.3.28f1
-          - &latest_unity_version 6000.5.1f1    # pin test-framework v1.7.0
+          - 6000.5.0f1  # pin test-framework v1.7.0
+          - &latest_unity_version 6000.6.0f1  # pin test-framework v1.8.0
         testMode:
           - All                                 # run tests in editor
         include:
+          - unityVersion: 6000.0.59f2
+            licensingMethod: personal  # licensing client 1.17.2 rejects the .ulf (file) with a missing headless entitlement
           - unityVersion: *latest_unity_version
             octocov: true
 
@@ -82,8 +85,13 @@ jobs:
       - name: Set license secret key
         run: echo "secret_key=UNITY_LICENSE_$(echo ${{ matrix.unityVersion }} | cut -c 1-4)" >> "$GITHUB_ENV"
 
+      - name: Force licensing method
+        run: echo "GAME_CI_UNITY_LICENSING_METHOD=${{ matrix.licensingMethod }}" >> "$GITHUB_ENV"
+        if: ${{ matrix.licensingMethod }}
+        # Not passed via `env:` on the test step: an empty GAME_CI_* value is still parsed and fails the CLI's choices check
+
       - name: Run tests
-        uses: game-ci/unity-test-runner@0ff419b913a3630032cbe0de48a0099b5a9f0ed9 # v4
+        uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a  # v4.4.1
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           unityVersion: ${{ matrix.unityVersion }}  # Default is `auto`
