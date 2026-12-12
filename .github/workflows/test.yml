@@ -91,7 +91,7 @@ jobs:
         # Not passed via `env:` on the test step: an empty GAME_CI_* value is still parsed and fails the CLI's choices check
 
       - name: Run tests
-        uses: game-ci/unity-test-runner@32e57712352b500e17974b245a6dce9e11a73213  # v4.4.0
+        uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a  # v4.4.1
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           unityVersion: ${{ matrix.unityVersion }}  # Default is `auto`
