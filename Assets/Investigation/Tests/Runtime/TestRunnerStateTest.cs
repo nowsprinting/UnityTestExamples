@@ -28,9 +28,13 @@ namespace Investigation
         [Timeout(1000)]
         public async Task LoadSceneSingle_テストランナーはシーンに属さず残る()
         {
-            // Not GameObject.Find: it can return a runner object left over from an earlier run.
-            var runner = SceneManager.GetActiveScene().GetRootGameObjects()
-                .Single(x => x.name == "Code-based tests runner");
+            // Not a search by scene or name: the runner leaves the active scene once a test loads a scene,
+            // and runner objects left over from earlier runs share its name.
+            var controller = (MonoBehaviour)System.Type
+                .GetType("UnityEngine.TestTools.TestRunner.PlaymodeTestsController, UnityEngine.TestRunner", true)
+                .GetProperty("ActiveController")
+                .GetValue(null);
+            var runner = controller.gameObject;
 
             SceneManager.LoadScene("ContainScenesInBuild", LoadSceneMode.Single);
             await UniTask.NextFrame();
