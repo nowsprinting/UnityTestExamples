@@ -8,7 +8,7 @@ using NUnit.Framework;
 using TestHelper.Attributes;
 using UnityEditor.PackageManager;
 
-namespace APIExamples.Editor.UnityTestFramework
+namespace Investigation.Editor
 {
     [TestFixture]
     [Timeout(10000)]
