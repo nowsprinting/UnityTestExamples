@@ -1,7 +1,7 @@
 {
   "env": {
     "MCP_TIMEOUT": "5000",
-    "MCP_TOOL_TIMEOUT": "180000"
+    "MCP_TOOL_TIMEOUT": "600000"
   },
   "permissions": {
     "allow": [
